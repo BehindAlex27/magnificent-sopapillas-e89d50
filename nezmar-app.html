@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEZMAR Head Spa · Reserva tu cita</title>
+<meta name="description" content="Reserva tu head spa, masaje, uñas, manos y pies o pestañas en NEZMAR Head Spa, Col. Juárez, CDMX.">
+<meta name="theme-color" content="#2b1d15">
+<link rel="manifest" href="nezmar.webmanifest">
+<link rel="apple-touch-icon" href="nezmar_icon_180.png">
+<link rel="icon" type="image/png" href="nezmar_icon_192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NEZMAR">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--field:#d9c4a6;--bg:#f6efe5;--card:#fcf8f2;--ink:#3a2a1e;--soft:#7a6656;--line:#e7d9c5;--acc:#8f6c4f;--accbg:#efe3d1;--blush:#fbe9df;--ok:#4d7354;--okbg:#e4eee2;--warn:#9a5b2e;--warnbg:#f6e7d6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--field);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;background:var(--bg);min-height:100svh;padding-bottom:130px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,9vw,46px)}h2{font-size:30px}h3{font-size:22px}
+button{font:inherit;font-size:16px;border:0;border-radius:999px;min-height:44px;padding:10px 20px;cursor:pointer;background:var(--acc);color:#fff;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.sm{min-height:36px;padding:6px 14px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.14em}.brand small{font-family:Jost;font-size:13px;letter-spacing:.02em;color:var(--soft);margin-left:6px}
+.hero{padding:6px 18px 0;display:grid;grid-template-columns:1fr 46%;gap:16px;align-items:end}
+.hero p{color:var(--soft);margin:10px 0 0}
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--accbg);aspect-ratio:3/4.4}
+.arch video,.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.sec{padding:28px 18px 4px}
+.lead{color:var(--soft);margin:6px 0 14px}
+.who{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 18px;border-bottom:1px solid var(--line)}
+.who .r{display:flex;gap:8px;align-items:center;overflow-x:auto}
+.who .mine{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px}
+.who .mine span.s{background:var(--accbg);border-radius:999px;padding:3px 4px 3px 10px;display:inline-flex;align-items:center;gap:2px}
+.who .mine button{min-height:26px;min-width:26px;padding:0 6px;background:transparent;color:var(--acc);font-size:15px;border:0}
+.who .mine button.lnk{text-decoration:underline;font-size:13px;color:var(--warn)}
+.who .lbl{font-size:13px;color:var(--soft);flex:none}
+.who button{flex:none;min-height:38px;padding:6px 14px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.who button.addp{background:transparent;border-style:dashed;color:var(--acc)}
+.promos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px}
+.promo{flex:0 0 76%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.promo .tag{font-size:13px;color:var(--soft)}
+.promo b{font-family:"Cormorant Garamond",serif;font-size:32px;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);flex:none;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.banner{border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:16/8}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.list{background:var(--card);border-radius:22px;border:1px solid var(--line)}
+.banner+.list{border-radius:0 0 22px 22px;border-top:0}
+.grp{padding:12px 14px 2px;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;border-top:1px solid var(--line)}
+.grp:first-child{border-top:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.grp+.item{border-top:0}
+.list>.item:first-child{border-top:0}
+.item small{display:block;color:var(--soft);font-size:14px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.add{min-height:44px;min-width:44px;width:44px;padding:0;font-size:22px;background:var(--accbg);color:var(--acc)}
+.add.on{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--card)}
+.gal{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.gal figure{flex:0 0 44%;margin:0}
+.gal .arch{aspect-ratio:3/4.2}
+.gal figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px}
+.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--line);padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -8px 24px rgba(58,46,38,.08)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .t{line-height:1.2}.bar .t b{font-size:21px;font-variant-numeric:tabular-nums}.bar .t small{display:block;color:var(--soft);font-size:13px}
+.bar .picked{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.bar .picked span{flex:none;font-size:13px;background:var(--accbg);border-radius:999px;padding:3px 10px}
+.bar.pulse{animation:pulse .5s ease}
+@keyframes pulse{50%{transform:translateX(-50%) translateY(-6px)}}
+.steps{display:flex;gap:6px;margin:4px 0 18px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--acc)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin-top:12px}
+.pcard .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pcard .hd b{font-family:"Cormorant Garamond",serif;font-size:22px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.line small{display:block;color:var(--soft);font-size:13px}
+.x{min-height:36px;min-width:36px;width:36px;padding:0;background:var(--accbg);color:var(--acc);font-size:18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.day{flex:none;width:68px;padding:8px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);flex-direction:column;gap:0;min-height:80px}
+.day b{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1}.day small{font-size:12px;color:var(--soft)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg)}.day[aria-pressed=true] small{color:inherit}
+.day.full small:last-child,.day.hol small:last-child{color:var(--warn);font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:14px}
+.hour{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;flex-direction:column;gap:0;padding:8px 4px;min-height:60px}
+.hour b{font-variant-numeric:tabular-nums}.hour small{font-size:12px;color:var(--ok);font-weight:500}
+.hour.wave{border-color:#e2c3a0;background:#fbf1e6}.hour.wave small{color:var(--warn)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+.hour.no{opacity:.55}.hour.no small{color:var(--soft);font-weight:400}.hour.no b{text-decoration:line-through}
+.hour[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.hour[aria-pressed=true] small{color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:15px}
+.alert.ok{background:var(--okbg);color:var(--ok)}
+.plan .row{border-top:1px solid var(--line);padding:6px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:400;margin:10px 0 0}
+.chk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;cursor:pointer;font-weight:400}
+.opt input{width:20px;height:20px;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.sum{background:var(--accbg);border-radius:20px;padding:16px;margin-top:14px}
+.bank{background:var(--card);border:1px dashed var(--acc);border-radius:18px;padding:14px;margin-top:10px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+.done{text-align:center}
+.msg{text-align:left;margin-top:16px}
+.wa{background:#e7f6dc;color:#1e2a1c;border-radius:16px 16px 16px 4px;padding:12px 14px;margin-top:8px;font-size:15px;line-height:1.45}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px;font-size:15px}
+.mail ul{margin:6px 0 0;padding-left:20px}
+.hidden{display:none!important}
+.back{background:transparent;color:var(--ink);padding:0 6px}
+.foot{padding:28px 18px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">NEZMAR<small>Head Spa</small></div><a href="https://www.instagram.com/nezmarheadspa/">@nezmarheadspa</a></header>
+
+<main id="home">
+  <section class="hero">
+    <div>
+      <h1>Tu momento de calma</h1>
+      <p>Elige tus servicios, para ti o para tu grupo, y ve solo los horarios que de verdad están libres. Apartas con el 50%.</p>
+    </div>
+    <div class="arch"><video src="nezmar/hero.mp4" poster="nezmar/hero.jpg" autoplay muted loop playsinline aria-label="Head spa en NEZMAR"></video></div>
+  </section>
+
+  <section class="sec">
+    <h2>Paquetes del mes</h2>
+    <p class="lead" id="promoMonth"></p>
+    <div class="promos" id="promos"></div>
+  </section>
+
+  <div class="who" id="who"></div>
+
+  <section class="sec" style="padding-top:18px">
+    <h2>Servicios</h2>
+    <p class="lead">Toca + y se suma a la persona que tengas seleccionada arriba.</p>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Categorías"></div>
+    <div id="banner"></div>
+    <div class="list" id="list"></div>
+    <div id="extra"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Así se vive NEZMAR</h2>
+    <div class="gal" style="margin-top:12px">
+      <figure><div class="arch"><img src="nezmar/agua.jpg" alt="Hidroterapia en cabina de head spa" loading="lazy"></div><figcaption>Hidroterapia</figcaption></figure>
+      <figure><div class="arch"><img src="nezmar/headspa.jpg" alt="Masaje de cuero cabelludo" loading="lazy"></div><figcaption>Head spa</figcaption></figure>
+      <figure><div class="arch"><img src="nezmar/masaje.jpg" alt="Masaje relajante" loading="lazy"></div><figcaption>Masaje relajante</figcaption></figure>
+      <figure><div class="arch"><img src="nezmar/vino.jpg" alt="Bebida de cortesía" loading="lazy"></div><figcaption>Bebida de cortesía</figcaption></figure>
+      <figure><div class="arch"><img src="nezmar/recepcion.jpg" alt="Recepción de NEZMAR" loading="lazy"></div><figcaption>Recepción</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Antes de tu visita</h2>
+    <div class="card"><ul>
+      <li>Llega 15 minutos antes: hacemos un diagnóstico capilar antes de entrar.</li>
+      <li>Ven sin maquillaje: usamos mascarilla y parches de ojos.</li>
+      <li>Si eres alérgica a algún aroma, avísanos: la aromaterapia es parte del proceso.</li>
+      <li>Ven sin accesorios para un masaje completo de hombros, manos y cabeza.</li>
+      <li>Y sobre todo, relájate: es tu momento.</li>
+    </ul></div>
+    <h3 style="margin-top:20px">Políticas</h3>
+    <div class="card"><ul>
+      <li>Apartas con el 50% como depósito de garantía.</li>
+      <li>Cambios o cancelación con 48 h de anticipación; si no, se pierde el depósito.</li>
+      <li>Si cancelas a tiempo, tienes 2 meses para reagendar desde la fecha de tu depósito.</li>
+      <li>Si llegas tarde, el tiempo se descuenta de los 50 minutos de masaje y se paga el 100% del servicio.</li>
+    </ul></div>
+    <h3 style="margin-top:20px">Horario y ubicación</h3>
+    <ul class="chips"><li>Lunes a viernes 10:00 AM – 7:00 PM</li><li>Sábado 9:00 AM – 4:00 PM</li><li>Domingo cerramos</li></ul>
+    <div class="card">📍 Dinamarca 24, Col. Juárez, CDMX · <a href="https://maps.google.com/?q=Dinamarca+24,+Ju%C3%A1rez,+Cuauht%C3%A9moc,+CDMX" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+  </section>
+
+  <footer class="foot">
+    <p>NEZMAR Head Spa · Dinamarca 24, Col. Juárez, CDMX · <a href="https://www.instagram.com/nezmarheadspa/">@nezmarheadspa</a></p>
+  </footer>
+</main>
+
+<main id="book" class="hidden">
+  <section class="sec">
+    <button class="back" id="back">← Volver</button>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+
+    <div id="s1">
+      <h2>Tu reserva</h2>
+      <p class="lead">Revisa qué toma cada persona. Puedes agregar más personas o copiar servicios.</p>
+      <div id="cart"></div>
+      <button class="ghost" id="addPerson" style="margin-top:12px;width:100%">+ Agregar otra persona</button>
+    </div>
+
+    <div id="s2" class="hidden">
+      <h2>Elige día y hora</h2>
+      <p class="lead" id="durTxt"></p>
+      <div class="days" id="days"></div>
+      <div class="hours" id="hours"></div>
+      <div class="legend" id="legend"></div>
+      <div id="plan"></div>
+    </div>
+
+    <div id="s3" class="hidden">
+      <h2>Sus datos</h2>
+      <p class="lead">Todo es obligatorio. Las alergias quedan guardadas en el historial de cada persona.</p>
+      <form id="form" novalidate>
+        <div id="pForms"></div>
+        <p class="note" id="fErr" role="alert" style="color:var(--warn)"></p>
+      </form>
+    </div>
+
+    <div id="s4" class="hidden">
+      <h2>Aparta tu cita</h2>
+      <label class="opt"><input type="radio" name="mode" value="dep" checked><span>Anticipo del 50%<small class="note" style="display:block">Es tu depósito de garantía. El resto lo pagas el día de tu cita.</small></span><span class="price" id="depAmt"></span></label>
+      <label class="opt"><input type="radio" name="mode" value="gift"><span>Tarjeta de regalo<small class="note" style="display:block">Pago del 100%. Te enviamos la tarjeta para regalar.</small></span><span class="price" id="giftAmt"></span></label>
+      <h3 style="margin-top:20px">¿Cómo quieres pagar?</h3>
+      <label class="opt"><input type="radio" name="met" value="clip" checked><span>Tarjeta con link de Clip<small class="note" style="display:block">Pagas en la página segura de Clip y tu cita queda <b>confirmada</b> al instante.</small></span><span></span></label>
+      <label class="opt"><input type="radio" name="met" value="tr"><span>Transferencia<small class="note" style="display:block">Tu cita queda <b>pre-registrada</b> hasta que validemos tu comprobante.</small></span><span></span></label>
+      <div class="bank hidden" id="bank">
+        <p class="note" style="margin:0">Te enviamos los datos bancarios de NEZMAR por WhatsApp.</p>
+        <label for="fProof">Sube tu comprobante</label><input id="fProof" type="file" accept="image/*,.pdf">
+      </div>
+      <div class="sum" id="sum"></div>
+      <label class="chk"><input type="checkbox" id="fPol"> Leí y acepto las políticas de cancelación y retraso.</label>
+      <button id="payBtn" style="width:100%;margin-top:14px"></button>
+      <p class="note" id="payErr" role="alert" style="color:var(--warn)"></p>
+    </div>
+
+    <div id="s5" class="hidden done">
+      <svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="var(--accbg)"/><path d="M26 43l11 11 22-24" stroke="var(--ok)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 style="margin-top:12px" id="doneT"></h2>
+      <p id="doneState"></p>
+      <p id="doneTxt"></p>
+      <div class="sum" style="text-align:left" id="doneSum"></div>
+      <div class="msg" hidden>
+        <h3>Lo que le llega a la clienta</h3>
+        <p class="note">En cuanto reserva, por WhatsApp:</p>
+        <div class="wa" id="m1"></div>
+        <p class="note" style="margin-top:12px">Por correo:</p>
+        <div class="mail" id="m2"></div>
+        <p class="note" style="margin-top:12px">Un día antes, a las 9:00 AM:</p>
+        <div class="wa" id="m3"></div>
+      </div>
+      <button id="again" class="ghost" style="margin-top:18px">Volver al inicio</button>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div class="picked" id="picked"></div><div class="in"><div class="t"><b id="bTot">$0</b><small id="bSub">Agrega un servicio para reservar</small></div><button id="bNext" disabled>Reservar</button></div></div>
+</div>
+
+<script>
+{
+// ===== Servicios: nombre, detalle, precio, minutos con la clienta (t), secado en tocador (sec), limpieza (cl), espacio, habilidad =====
+const S=(n,d,p,t,sp,sk,o={})=>({n,d,p,t,sp,sk,sec:o.sec||0,cl:o.cl??10,from:!!o.from});
+const HS=(n,d,p,t)=>S(n,d,p,t,'hs','hs',{sec:25});
+const CATS=[
+ {id:'hs',n:'Head Spa',img:'nezmar/headspa.jpg',groups:[{items:[
+  HS('Head spa Básico','50 min de masaje · Italia Deluxe · incluye secado y peinado',1000,50),
+  HS('Head spa Estándar','50 min de masaje · L’Oréal · incluye secado y peinado',1200,50),
+  HS('Head spa Premium','50 min de masaje · Olaplex · incluye secado y peinado',1500,50),
+  HS('Head spa Deluxe','80 min de masaje · Kérastase · incluye secado y peinado',2000,80),
+  S('Extra · Colorimetría','Se suma a tu head spa',500,30,'hs','hs'),
+  S('Extra · Corte de cabello','Se suma a tu head spa',250,30,'toc','all',{cl:0})]}]},
+ {id:'ma',n:'Masajes',img:'nezmar/masaje.jpg',groups:[{items:[S('Masaje relajante 50 min','',1000,50,'ma','ma'),S('Masaje relajante 80 min','',1500,80,'ma','ma')]}]},
+ {id:'mp',n:'Manos y pies',groups:[{items:[S('Manicure ruso','',150,30,'mani','mp'),S('Manicure spa','',350,60,'mani','mp'),S('Pedi clásico','',500,60,'pedi','mp'),S('Pedi spa','',650,60,'pedi','mp')]}]},
+ {id:'un',n:'Uñas',img:'nezmar/unas.jpg',groups:[
+  {n:'Gel',items:[S('Gel · un solo tono','Uña natural',300,40,'un','un'),S('Gel · con diseño','Uña natural · $400 a $450',400,70,'un','un',{from:1})]},
+  {n:'Rubber',items:[S('Rubber · un solo tono','Uña natural',400,60,'un','un'),S('Rubber · con diseño','Uña natural · $500 a $550',500,90,'un','un',{from:1}),S('Retoque de rubber','',350,60,'un','un'),S('Retoque de rubber · con diseño','',450,90,'un','un')]},
+  {n:'Tip',items:[S('Tip #1 al #3 · un solo tono','',450,90,'un','un'),S('Tip #1 al #3 · con diseño','',550,120,'un','un'),S('Tip #3 al #5 · un solo tono','',580,90,'un','un'),S('Tip #3 al #5 · con diseño','',680,120,'un','un')]},
+  {n:'Escultural',items:[S('Escultural #1 al #3 · un solo tono','',500,120,'un','un'),S('Escultural #1 al #3 · con diseño','',650,150,'un','un'),S('Escultural #3 al #5 · un solo tono','',680,120,'un','un'),S('Escultural #3 al #5 · con diseño','',780,150,'un','un')]},
+  {n:'Soft gel',items:[S('Soft gel','',480,60,'un','un'),S('Soft gel · con diseño','',550,90,'un','un')]},
+  {n:'Otros',items:[S('Vitamina','',80,30,'un','un'),S('Retiro de acrílico','',100,30,'un','un'),S('Retiro de gel','',80,30,'un','un')]}]},
+ {id:'pc',n:'Pestañas y cejas',groups:[{items:[
+  S('Pestañas clásicas','',600,90,'pc','pc'),S('Pestañas híbridas','',800,90,'pc','pc'),S('Pestañas volumen','',1000,120,'pc','pc'),S('Pestañas mega volumen','',1200,120,'pc','pc'),
+  S('Extra · Efecto mojado o wispy','Se suma a tus pestañas',200,0,'pc','pc'),S('Laminado de ceja','',350,30,'pc','pc'),S('Laminado + diseño + color + depilación','',550,60,'pc','pc'),S('Diseño + depilación con cera','',200,30,'pc','pc')]}]}];
+const PROMOS=[
+ {id:'spa',n:'Paquete Spa',d:'Head spa Básico + masaje relajante 50 min · 1 persona',p:1700,per:[[HS('Head spa Básico','',0,50),S('Masaje relajante 50 min','',0,50,'ma','ma')]]},
+ {id:'2p',n:'2 × Head spa Premium',d:'Para 2 personas · 50 min de masaje cada una · Olaplex',p:2000,per:[[HS('Head spa Premium','',0,50)],[HS('Head spa Premium','',0,50)]]},
+ {id:'2d',n:'2 × Head spa Deluxe',d:'Para 2 personas · 80 min de masaje cada una · Kérastase',p:3000,per:[[HS('Head spa Deluxe','',0,80)],[HS('Head spa Deluxe','',0,80)]]},
+ {id:'beauty',n:'Paquete Beauty',d:'Gel + lash lifting + laminado de ceja · 1 persona',p:1100,per:[[S('Gel · un solo tono','',0,40,'un','un'),S('Lash lifting + laminado','',0,60,'pc','pc')]]},
+ {id:'hair',n:'Paquete Hair',d:'Corte + peinado express · 1 persona',p:350,per:[[S('Corte + peinado express','',0,60,'toc','all',{cl:0})]]}];
+const INCL=['Diagnóstico capilar','Limpieza profunda','Masaje en cuero cabelludo','Masaje de cuello y hombros','Mascarilla hidratante','Parches de ojos','Aromaterapia','Hidroterapia','Secado y peinado','Bebida de cortesía'];
+
+// ===== Espacios, equipo y horario (los mismos del simulador; en el sistema real se editan en STAFF) =====
+const SPACES={hs:2,ma:2,pedi:2,mani:2,un:2,pc:1,toc:2};
+const STAFF=[
+ {n:'Ani',sk:['hs','ma','mp'],days:[1,2,3,4,5,6]},
+ {n:'Lety',sk:['hs','ma','mp','pc'],days:[1,2,3,4,5,6]},
+ {n:'Ere',sk:['hs','ma','mp','un'],days:[1,2,3,4,5,6]},
+ {n:'Romi o Leslie',sk:['hs','ma','mp'],days:[5,6]}];
+const DAYCFG=w=>w===0?null:w===6?{first:9,last:15,close:16}:{first:10,last:17,close:19};
+const WAIT=30; // espera máxima entre servicios de la misma persona
+// Citas ya apartadas en los calendarios (fecha, hora inicio, hora fin, espacio, personas), sin nombres
+const EXIST=[['2026-12-03',12,13,'un',1],['2026-12-03',14,15,'hs',2],['2026-12-04',11,12,'hs',1],['2026-12-04',12,14,'hs',2],['2026-12-04',15,16,'un',1],['2026-12-04',16,17,'un',1],['2026-12-04',16,17,'hs',2],['2026-12-04',17,19,'hs',2],
+['2026-12-05',10,11,'hs',2],['2026-12-05',11,12,'hs',2],['2026-12-05',12,13,'hs',1],['2026-12-05',13,14,'hs',1],['2026-12-05',13,15,'hs',3],['2026-12-05',15,17,'hs',2],
+['2026-12-08',13,14,'hs',2],['2026-12-08',14,16,'hs',4],['2026-12-09',17,19,'hs',2],['2026-12-10',16,18,'hs',2],['2026-12-11',17,18,'hs',1],['2026-12-12',9,10,'hs',1],['2026-12-12',12,13,'hs',2],['2026-12-12',14,15,'hs',1],['2026-12-12',14,15,'un',1],['2026-12-15',10,12,'hs',1]];
+const HOL={'2026-12-25':'Navidad','2027-01-01':'Año Nuevo'};
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MONL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('es-MX');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=m=>{const h=Math.floor(m/60),mi=m%60;return (h%12||12)+':'+String(mi).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+
+// ===== Motor de agenda =====
+const free=(l,a,b)=>l.every(([x,y])=>b<=x||a>=y);
+function newState(d){
+  const w=d.getDay(),S={sp:{},st:STAFF.filter(s=>s.days.includes(w)).map(s=>({...s,busy:[],load:0}))};
+  for(const k in SPACES)S.sp[k]=Array.from({length:SPACES[k]},()=>[]);
+  for(const [k,a,b,sp,n] of EXIST){if(k!==key(d))continue;
+    for(let i=0;i<n;i++){const u=S.sp[sp].find(l=>free(l,a*60,b*60));if(u)u.push([a*60,b*60]);
+      const s=S.st.find(s=>s.sk.includes(sp)&&free(s.busy,a*60,b*60));if(s)s.busy.push([a*60,b*60])}}
+  return S;
+}
+function tryStep(S,svc,t,close){
+  const toc=svc.sec>0,cEnd=t+svc.t+svc.sec,spEnd=t+svc.t+svc.cl;
+  if(cEnd>close)return {fail:'close'};
+  const u=S.sp[svc.sp].findIndex(l=>free(l,t,spEnd));if(u<0)return {fail:'full'};
+  let tu=-1;if(toc){tu=S.sp.toc.findIndex(l=>free(l,t+svc.t,cEnd));if(tu<0)return {fail:'full'}}
+  const fr=S.st.filter(s=>(svc.sk==='all'||s.sk.includes(svc.sk))&&free(s.busy,t,cEnd)).sort((a,b)=>a.load-b.load);
+  if(!fr.length)return {fail:'full'};
+  return {t,cEnd,spEnd,u,tu,s:fr[0]};
+}
+function snapshot(S){return JSON.stringify([S.sp,S.st.map(s=>[s.busy,s.load])])}
+function restore(S,j){const [sp,st]=JSON.parse(j);S.sp=sp;S.st.forEach((s,i)=>{s.busy=st[i][0];s.load=st[i][1]})}
+function placePerson(S,svcs,start,close,firstWait){
+  const snap=snapshot(S),steps=[];let cur=start;
+  for(let k=0;k<svcs.length;k++){const svc=svcs[k];if(!svc.t)continue;let got=null,why=null;
+    for(let w=0;w<=(k?WAIT:firstWait);w+=5){const p=tryStep(S,svc,cur+w,close);if(p.fail){why=why||p.fail;continue}got=p;break}
+    if(!got){restore(S,snap);return {ok:false,why}}
+    S.sp[svc.sp][got.u].push([got.t,got.spEnd]);if(got.tu>=0)S.sp.toc[got.tu].push([got.t+svc.t,got.cEnd]);
+    got.s.busy.push([got.t,got.cEnd]);got.s.load+=got.cEnd-got.t;
+    steps.push({n:svc.n,t:got.t,end:got.cEnd});cur=got.cEnd}
+  return {ok:true,steps};
+}
+function shuffled(a,seed){a=a.slice();let x=seed;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Todas las personas empiezan a la misma hora
+function together(d,h,group){
+  const close=DAYCFG(d.getDay()).close*60,orders=[group,group.slice().sort((a,b)=>b.mins-a.mins)];
+  for(let i=1;i<=30&&group.length>1;i++)orders.push(shuffled(group,i*7919));
+  let why='full';
+  for(const ord of orders){const S=newState(d),plan={};let ok=true;
+    for(const p of ord){const r=placePerson(S,p.svcs,h*60,close,0);if(!r.ok){ok=false;if(r.why==='close')why='close';break}plan[p.id]=r.steps}
+    if(ok)return {ok:true,plan}}
+  return {ok:false,why};
+}
+// Escalonado: cada persona entra en la primera hora en punto libre desde h
+function staggered(d,h,group){
+  const c=DAYCFG(d.getDay()),S=newState(d),plan={};
+  for(const p of group){let r=null;for(let x=h;x<=c.last;x++){r=placePerson(S,p.svcs,x*60,c.close*60,0);if(r.ok)break}
+    if(!r||!r.ok)return null;plan[p.id]=r.steps}
+  return plan;
+}
+function hourStatus(d,h,group){
+  const a=together(d,h,group);if(a.ok)return {kind:'ok',plan:a.plan};
+  const b=group.length>1&&staggered(d,h,group);if(b&&Object.values(b).some(st=>st.length&&st[0].t===h*60))return {kind:'wave',plan:b};
+  // Si al menos una persona alcanza a entrar a esa hora, el problema es el tiempo antes del cierre
+  if(a.why!=='close'){const c=DAYCFG(d.getDay());if(placePerson(newState(d),group[0].svcs,h*60,c.close*60,0).ok)return {kind:'no',why:'close'}}
+  return {kind:'no',why:a.why};
+}
+
+// ===== Estado de la reserva =====
+let tel='',mail='',persons=[{id:1}],active=1,pidSeq=2,lines=[],lidSeq=1,tab='hs',step=1,day=null,hour=null,status=null,waveOk=false;
+const pname=p=>p.name||('Persona '+persons.indexOf(p)+1);
+function label(p){return p.name?.trim()||('Persona '+(persons.indexOf(p)+1))}
+function svcsOf(pid){return lines.flatMap(l=>l.parts.filter(x=>x.pid===pid).map(x=>x.svc))}
+const group=()=>persons.map(p=>({id:p.id,svcs:svcsOf(p.id),mins:svcsOf(p.id).reduce((a,s)=>a+s.t+s.sec,0)})).filter(g=>g.svcs.some(s=>s.t));
+const total=()=>lines.reduce((a,l)=>a+l.p,0);
+function addPerson(){persons.push({id:pidSeq++});active=persons[persons.length-1].id}
+function toggleItem(it){
+  const i=lines.findIndex(l=>!l.promo&&l.item===it&&l.parts[0].pid===active);
+  if(i>=0)lines.splice(i,1);else lines.push({lid:lidSeq++,item:it,n:it.n,p:it.p,from:it.from,parts:[{svc:it,pid:active}]});
+  renderHome();bump();
+}
+function addPromo(pr){
+  const ai=persons.findIndex(p=>p.id===active),ids=[];
+  for(let k=0;k<pr.per.length;k++){if(!persons[ai+k])addPerson();ids.push(persons[ai+k].id)}
+  active=ids[0];
+  lines.push({lid:lidSeq++,promo:pr.id,n:pr.n,p:pr.p,parts:pr.per.flatMap((list,k)=>list.map(svc=>({svc,pid:ids[k]})))});
+  renderHome();bump();
+}
+
+// ===== Pintar inicio =====
+function renderWho(){
+  const ap=persons.find(p=>p.id===active),mine=lines.filter(l=>l.parts.some(x=>x.pid===active));
+  $('who').innerHTML=`<div class="r"><span class="lbl">Eligiendo para:</span>`+persons.map(p=>{const n=svcsOf(p.id).length;return `<button data-who="${p.id}" aria-pressed="${p.id===active}">${esc(label(p))}${n?' · '+n:''}</button>`}).join('')+`<button class="addp" data-addp="1">+ Persona</button></div>`
+   +`<div class="mine"><span class="lbl" style="color:var(--soft)">${esc(label(ap))}:</span>${mine.length?mine.map(l=>`<span class="s">${esc(l.n)}<button data-rmline="${l.lid}" aria-label="Quitar ${esc(l.n)}">×</button></span>`).join(''):'<span style="color:var(--soft)">sin servicios todavía</span>'}${persons.length>1?`<button class="lnk" data-rmp="${active}">Quitar ${esc(label(ap))}</button>`:''}</div>`;
+}
+function renderHome(){
+  $('promoMonth').textContent='Vigentes en '+MONL[new Date().getMonth()]+'.';
+  $('promos').innerHTML=PROMOS.map(p=>`<div class="promo"><span class="tag">${p.per.length>1?'Precio por las 2 personas':'Precio por persona'}</span><h3>${p.n}</h3><span class="note">${p.d}</span><b>${money(p.p)}</b><button data-promo="${p.id}" class="ghost sm" style="align-self:flex-start">Agregar</button></div>`).join('');
+  renderWho();
+  $('tabs').innerHTML=CATS.map(c=>`<button data-tab="${c.id}" aria-pressed="${c.id===tab}">${c.n}</button>`).join('');
+  const cat=CATS.find(c=>c.id===tab);
+  $('banner').innerHTML=cat.img?`<div class="banner"><img src="${cat.img}" alt="${cat.n} en NEZMAR"></div>`:'';
+  $('list').innerHTML=cat.groups.map((g,gi)=>(g.n?`<div class="grp">${g.n}</div>`:'')+g.items.map((it,i)=>{
+    const on=lines.some(l=>!l.promo&&l.item===it&&l.parts[0].pid===active);
+    const time=it.t?(it.sec?`${dur(it.t+it.sec)} con secado y peinado`:dur(it.t)):'sin tiempo extra';
+    return `<div class="item"><div><b>${it.n}</b><small>${it.d?esc(it.d)+' · ':''}${time}</small></div><span class="price">${it.from?'desde ':''}${money(it.p)}</span><button class="add${on?' on':''}" data-add="${tab}:${gi}:${i}" aria-label="${on?'Quitar':'Agregar'} ${it.n}">${on?'✓':'+'}</button></div>`}).join('')).join('');
+  $('extra').innerHTML=tab==='hs'?`<h3 style="margin-top:20px">Todo head spa incluye</h3><ul class="chips">${INCL.map(x=>`<li>${x}</li>`).join('')}</ul>`:tab==='un'?`<p class="note" style="margin-top:12px">Con diseño suma de 20 a 30 minutos. El precio final del diseño se confirma en tu cita.</p>`:'';
+  renderBar();
+}
+function renderBar(){
+  const inBook=!$('book').classList.contains('hidden'),n=lines.length,pp=group().length;
+  $('bTot').textContent=money(total());
+  $('picked').innerHTML=persons.map(p=>{const s=svcsOf(p.id);return s.length?`<span>${esc(label(p))}: ${s.length} servicio${s.length>1?'s':''}</span>`:''}).join('');
+  $('picked').classList.toggle('hidden',!n||inBook);
+  $('bSub').textContent=n?`${pp} persona${pp!==1?'s':''} · ${n} concepto${n>1?'s':''}`:'Agrega un servicio para reservar';
+  $('bNext').disabled=!n;
+  $('bNext').textContent=!inBook?'Reservar':step===1?'Elegir horario':step===2?'Continuar':'Ir a pagar';
+  $('bar').classList.toggle('hidden',inBook&&step>=4);
+}
+const inHome=()=>$('book').classList.contains('hidden');
+function bump(){const b=$('bar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+
+// ===== Pasos =====
+function show(s){
+  step=s;['s1','s2','s3','s4','s5'].forEach((id,i)=>$(id).classList.toggle('hidden',i+1!==s));
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('on',i<s));
+  $('steps').classList.toggle('hidden',s===5);$('back').classList.toggle('hidden',s===5);
+  if(s===1)renderCart();if(s===2)renderDays();if(s===3)renderForms();if(s===4)renderPay();
+  renderBar();window.scrollTo(0,0);
+}
+function openBook(){$('home').classList.add('hidden');$('who').classList.add('hidden');$('book').classList.remove('hidden');show(1)}
+function goHome(){$('book').classList.add('hidden');$('home').classList.remove('hidden');$('who').classList.remove('hidden');step=1;renderHome();window.scrollTo(0,0)}
+function renderCart(){
+  $('cart').innerHTML=persons.map((p,pi)=>{
+    const mine=lines.filter(l=>l.parts.some(x=>x.pid===p.id));
+    const rows=mine.map(l=>{const shared=new Set(l.parts.map(x=>x.pid)).size>1,svc=l.parts.filter(x=>x.pid===p.id).map(x=>x.svc.n).join(' + ');
+      return `<div class="line"><div>${esc(l.promo?l.n:svc)}<small>${l.promo?esc(svc)+(shared?' · paquete compartido':''):''}</small></div><span class="price">${shared&&p.id!==l.parts[0].pid?'incluido':(l.from?'desde ':'')+money(l.p)}</span><button class="x" data-rmline="${l.lid}" aria-label="Quitar">×</button></div>`}).join('');
+    const mins=svcsOf(p.id).reduce((a,s)=>a+s.t+s.sec,0);
+    return `<div class="pcard"><div class="hd"><b>${esc(label(p))}</b>${persons.length>1?`<button class="ghost sm" data-rmp="${p.id}">Quitar persona</button>`:''}</div>
+      ${rows||'<p class="note" style="margin:6px 0">Sin servicios todavía.</p>'}
+      ${mins?`<p class="note" style="margin:6px 0 0">Tiempo en el spa: ${dur(mins)} aprox.</p>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="ghost sm" data-pick="${p.id}">+ Elegir servicios</button>${pi>0&&svcsOf(persons[0].id).length?`<button class="ghost sm" data-copy="${p.id}">Lo mismo que ${esc(label(persons[0]))}</button>`:''}</div></div>`}).join('');
+}
+function dayList(){const ds=[],t=new Date();t.setHours(0,0,0,0);for(let i=1;i<=31;i++){const d=new Date(t);d.setDate(t.getDate()+i);ds.push(d)}return ds}
+function dayHasRoom(d,g){const c=DAYCFG(d.getDay());for(let h=c.first;h<=c.last;h++){if(hourStatus(d,h,g).kind!=='no')return true}return false}
+function renderDays(){
+  const ds=dayList(),g=group();
+  const ok=d=>DAYCFG(d.getDay())&&!HOL[key(d)];
+  if(!day||!ds.some(d=>key(d)===key(day))||!ok(day))day=ds.find(ok);
+  const n=g.length;
+  $('durTxt').textContent=`${n} persona${n!==1?'s':''}. Las citas empiezan en hora en punto. Solo te mostramos horarios con espacio y especialista libres para todo tu grupo.`;
+  $('days').innerHTML=ds.map(d=>{const k=key(d),h=HOL[k],cl=!DAYCFG(d.getDay()),full=!cl&&!h&&!dayHasRoom(d,g);
+    return `<button class="day${h?' hol':''}${full?' full':''}" data-day="${k}" aria-pressed="${k===key(day)}" ${cl||h?'disabled':''}><small>${DOW[d.getDay()]} ${d.getDate()===1||d===ds[0]?MON[d.getMonth()]:''}</small><b>${d.getDate()}</b><small>${cl?'cerrado':h?'por confirmar':full?'lleno':'&nbsp;'}</small></button>`}).join('');
+  const c=DAYCFG(day.getDay()),list=[];
+  for(let h=c.first;h<=c.last;h++){const st=hourStatus(day,h,g);
+    const txt=st.kind==='ok'?(n>1?'Todas a esta hora':'Disponible'):st.kind==='wave'?'En horas distintas':st.why==='close'?'No cabe antes del cierre':'Lleno';
+    list.push(`<button class="hour ${st.kind==='wave'?'wave':st.kind==='no'?'no':''}" data-hour="${h}" aria-pressed="${hour===h}" ${st.kind==='no'?'disabled':''}><b>${fmt(h*60)}</b><small>${txt}</small></button>`)}
+  $('hours').innerHTML=list.join('');
+  $('legend').innerHTML=n>1?`<span><span class="dot" style="background:var(--ok)"></span><b>Todas a esta hora:</b> las ${n} empiezan juntas.</span><span><span class="dot" style="background:var(--warn)"></span><b>En horas distintas:</b> no caben las ${n} juntas; alguna empezaría más tarde. Al tocarla te mostramos a qué hora entra cada una.</span><span>Tachado: no hay lugar.</span>`:`<span>Tachado: no hay lugar a esa hora.</span>`;
+  status=hour!==null?hourStatus(day,hour,g):null;
+  if(!status||status.kind==='no'){$('plan').innerHTML='';status=null;return}
+  const wave=status.kind==='wave';
+  let alts='';
+  if(wave){const ok=[];for(let h=c.first;h<=c.last;h++)if(together(day,h,g).ok)ok.push(h);
+    alts=ok.length?`<p style="margin:8px 0 0">Horarios de este día en los que sí entran juntas: ${ok.map(h=>`<button class="ghost sm" data-hour="${h}">${fmt(h*60)}</button>`).join(' ')}</p>`:'<p style="margin:8px 0 0">Este día no hay un horario en el que entren todas juntas. Prueben otro día.</p>'}
+  $('plan').innerHTML=`${wave?`<div class="alert">A las ${fmt(hour*60)} no caben todas al mismo tiempo. Así quedaría cada una (revisen las horas de entrada):${alts}</div>`:''}
+    <div class="pcard plan"><b>Itinerario · ${when()}</b>${persons.filter(p=>status.plan[p.id]).map(p=>`<div style="margin-top:8px"><b>${esc(label(p))}</b>${status.plan[p.id].map(s=>`<div class="row"><span>${esc(s.n)}</span><span>${fmt(s.t)} – ${fmt(s.end)}</span></div>`).join('')}</div>`).join('')}</div>
+    ${wave?`<label class="chk"><input type="checkbox" id="waveOk" ${waveOk?'checked':''}> Sí, aceptamos entrar en estas horas distintas.</label>`:''}`;
+}
+function when(){return `${DOW[day.getDay()]} ${day.getDate()} de ${MON[day.getMonth()]}, ${fmt(hour*60)}`}
+function renderForms(){
+  $('pForms').innerHTML=persons.filter(p=>svcsOf(p.id).length).map((p,i)=>`<h3 style="margin-top:${i?22:4}px">${i===0?'Quien reserva':'Persona '+(i+1)}</h3>
+    <label for="n${p.id}">Nombre completo</label><input id="n${p.id}" data-pn="${p.id}" value="${esc(p.name||'')}" autocomplete="${i===0?'name':'off'}">
+    ${i===0?`<label for="fTel">WhatsApp (10 dígitos)</label><input id="fTel" inputmode="numeric" autocomplete="tel" value="${esc(tel)}"><label for="fMail">Correo</label><input id="fMail" type="email" autocomplete="email" value="${esc(mail)}">`:''}
+    <label for="a${p.id}">¿Alergias o sensibilidad a algún producto o aroma?</label><textarea id="a${p.id}" data-pa="${p.id}" rows="2" placeholder="Ej. alergia a la lavanda, cuero cabelludo sensible…">${esc(p.al||'')}</textarea>
+    <label class="chk"><input type="checkbox" data-pnone="${p.id}" ${p.none?'checked':''}> No tiene ninguna</label>`).join('');
+}
+const mode=()=>document.querySelector('input[name=mode]:checked').value,met=()=>document.querySelector('input[name=met]:checked').value;
+function renderPay(){
+  const t=total(),dep=Math.round(t/2),pay=mode()==='dep'?dep:t;
+  $('depAmt').textContent=money(dep);$('giftAmt').textContent=money(t);$('bank').classList.toggle('hidden',met()!=='tr');
+  $('sum').innerHTML=`<div class="row"><b>${when()}</b><span></span></div>`+persons.filter(p=>status.plan[p.id]).map(p=>`<div style="margin-top:8px"><b>${esc(label(p))}</b>${status.plan[p.id].map(s=>`<div class="row"><span>${esc(s.n)}</span><span>${fmt(s.t)}</span></div>`).join('')}</div>`).join('')
+   +`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px">${lines.map(l=>`<div class="row"><span>${esc(l.n)}${l.promo?'':' · '+esc(label(persons.find(p=>p.id===l.parts[0].pid)))}</span><span>${l.from?'desde ':''}${money(l.p)}</span></div>`).join('')}</div>`
+   +`<div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><b>Total</b><b>${money(t)}</b></div>${mode()==='dep'?`<div class="row"><span>Hoy pagas (50%)</span><span>${money(dep)}</span></div><div class="row"><span>Pagas el día de tu cita</span><span>${money(t-dep)}</span></div>`:''}`;
+  $('payBtn').textContent=met()==='clip'?`Pagar ${money(pay)} con Clip`:`Enviar comprobante de ${money(pay)}`;$('payErr').textContent='';
+}
+function validate(){
+  const t=$('fTel').value.replace(/\D/g,''),m=$('fMail').value.trim();let e=t.length!==10?'El WhatsApp debe tener 10 dígitos.':!/^\S+@\S+\.\S+$/.test(m)?'Revisa el correo.':'';
+  if(!e)for(const p of persons.filter(p=>svcsOf(p.id).length)){if(!p.name?.trim()){e='Falta el nombre de '+label(p)+'.';break}if(!p.al?.trim()&&!p.none){e='Cuéntanos si '+label(p)+' tiene alguna alergia, o marca "No tiene ninguna".';break}}
+  $('fErr').textContent=e;return !e;
+}
+function next(){
+  if($('book').classList.contains('hidden'))return lines.length&&openBook();
+  if(step===1){if(!group().length)return goHome();persons=persons.filter(p=>svcsOf(p.id).length);if(!persons.some(p=>p.id===active))active=persons[0].id;hour=null;show(2)}
+  else if(step===2){if(!status){$('durTxt').textContent='Elige un horario disponible para continuar.';return}if(status.kind==='wave'&&!waveOk){$('plan').scrollIntoView({behavior:'smooth'});$('waveOk')?.focus();return}show(3)}
+  else if(step===3){if(validate())show(4)}
+}
+function finish(){
+  if(!$('fPol').checked){$('payErr').textContent='Acepta las políticas para continuar.';return}
+  if(met()==='tr'&&!$('fProof').files.length){$('payErr').textContent='Sube tu comprobante para pre-registrar la cita.';return}
+  const t=total(),paid=mode()==='dep'?Math.round(t/2):t,first=esc(label(persons[0]).split(' ')[0]),pre=met()==='tr',gift=mode()==='gift';
+  $('doneT').textContent=gift?'¡Tu tarjeta de regalo está lista!':pre?'Tu reserva quedó pre-registrada':'¡Tu cita está confirmada!';
+  $('doneState').innerHTML=pre?'<span class="pill warn">Pre-registrada · pago por validar</span>':`<span class="pill ok">Confirmada · ${gift?'pagada al 100%':'anticipo pagado'}</span>`;
+  $('doneTxt').textContent=gift?'Te la enviamos por correo y WhatsApp para que la regales.':pre?`En cuanto validemos tu comprobante te confirmamos por WhatsApp. Te esperamos el ${when()}.`:`Te esperamos el ${when()}.`+(met()==='clip'?' (Demo: aquí se abre el link de pago de Clip.)':'');
+  $('doneSum').innerHTML=`<div class="row"><span>${pre?'Pago por validar':'Pagaste'}</span><span>${money(paid)}</span></div>${gift?'':`<div class="row"><span>Restan el día de tu cita</span><span>${money(t-paid)}</span></div>`}`+persons.filter(p=>status.plan[p.id]).map(p=>`<div style="margin-top:8px"><b>${esc(label(p))}</b>${status.plan[p.id].map(s=>`<div class="row"><span>${esc(s.n)}</span><span>${fmt(s.t)}</span></div>`).join('')}</div>`).join('');
+  const firstStart=Math.min(...Object.values(status.plan).map(s=>s[0].t));
+  $('m1').innerHTML=`Hola ${first} 🤍 Recibimos tu información. Tu reserva para el <b>${when()}</b> quedó ${pre?'<b>pre-registrada</b>. En cuanto validemos tu comprobante te confirmamos por aquí.':'<b>confirmada</b>.'} Cualquier duda, escríbenos por este medio.`;
+  $('m2').innerHTML=`<b>Asunto: Tu reserva en NEZMAR Head Spa</b><p style="margin:6px 0">Resumen de tu cita y lo que necesitas saber:</p><ul><li>Llega 15 minutos antes: hacemos un diagnóstico capilar.</li><li>Ven sin maquillaje y sin accesorios.</li><li>Si eres alérgica a algún aroma, avísanos.</li><li>Cambios o cancelación con 48 h de anticipación; si no, se pierde el depósito de garantía.</li><li>Si cancelas a tiempo, tienes 2 meses para reagendar.</li><li>Si llegas tarde, el tiempo se descuenta del masaje y se paga el 100%.</li></ul>`;
+  $('m3').innerHTML=`Hola ${first}, te recordamos que <b>mañana</b> es tu cita a las <b>${fmt(firstStart)}</b> 🤍<br>Llega 15 minutos antes, sin maquillaje ni accesorios.<br>📍 Dinamarca 24, Col. Juárez · Google Maps: maps.google.com/?q=Dinamarca+24+Juarez<br>🚇 Cómo llegar en Metrobús: <i>texto por confirmar</i><br>Si necesitas cambiar tu cita, respóndenos por aquí.`;
+  show(5);
+}
+// ===== Eventos =====
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;renderHome()}
+  else if(d.add){const [c,g,i]=d.add.split(':');toggleItem(CATS.find(x=>x.id===c).groups[+g].items[+i])}
+  else if(d.promo){addPromo(PROMOS.find(p=>p.id===d.promo))}
+  else if(d.who){active=+d.who;renderHome()}
+  else if(d.addp){addPerson();renderHome()}
+  else if(d.rmline){lines=lines.filter(l=>l.lid!=+d.rmline);inHome()?renderHome():(renderCart(),renderBar())}
+  else if(d.rmp){const id=+d.rmp;lines=lines.filter(l=>!l.parts.some(x=>x.pid===id));persons=persons.filter(p=>p.id!==id);if(!persons.length){persons=[{id:pidSeq++}]}if(!persons.some(p=>p.id===active))active=persons[0].id;inHome()?renderHome():(renderCart(),renderBar())}
+  else if(d.pick){active=+d.pick;goHome();$('who').scrollIntoView({behavior:'smooth'})}
+  else if(d.copy){const to=+d.copy;lines.filter(l=>!l.promo&&l.parts[0].pid===persons[0].id).forEach(l=>{if(!lines.some(x=>!x.promo&&x.item===l.item&&x.parts[0].pid===to))lines.push({...l,lid:lidSeq++,parts:[{svc:l.item,pid:to}]})});renderCart();renderBar()}
+  else if(d.day){day=new Date(d.day+'T12:00:00');hour=null;waveOk=false;renderDays()}
+  else if(d.hour){hour=+d.hour;waveOk=false;renderDays()}
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(t.id==='fTel')tel=t.value;if(t.id==='fMail')mail=t.value;
+  if(d.pn)persons.find(p=>p.id==d.pn).name=t.value;
+  if(d.pa){const p=persons.find(p=>p.id==d.pa);p.al=t.value;if(t.value.trim()){p.none=false;const c=document.querySelector(`[data-pnone="${p.id}"]`);if(c)c.checked=false}}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.name==='mode'||t.name==='met')renderPay();
+  else if(t.dataset.pnone){const p=persons.find(p=>p.id==t.dataset.pnone);p.none=t.checked;if(t.checked){p.al='';$('a'+p.id).value=''}}
+  else if(t.id==='waveOk')waveOk=t.checked;});
+$('bNext').onclick=next;
+$('back').onclick=()=>step>1?show(step-1):goHome();
+$('addPerson').onclick=()=>{addPerson();goHome();$('who').scrollIntoView({behavior:'smooth'})};
+$('again').onclick=()=>{lines=[];persons=[{id:1}];active=1;pidSeq=2;hour=null;waveOk=false;$('form').reset();$('fPol').checked=false;goHome()};
+$('form').addEventListener('submit',e=>{e.preventDefault();next()});
+$('payBtn').onclick=finish;
+renderHome();
+}
+</script>
+</body>
+</html>
